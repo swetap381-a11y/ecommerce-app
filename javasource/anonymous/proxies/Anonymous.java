@@ -28,7 +28,7 @@ public class Anonymous
 		Name("Name"),
 		SurName("SurName");
 
-		private java.lang.String metaName;
+		private final java.lang.String metaName;
 
 		MemberNames(java.lang.String s)
 		{
@@ -44,15 +44,17 @@ public class Anonymous
 
 	public Anonymous(com.mendix.systemwideinterfaces.core.IContext context)
 	{
-		this(context, com.mendix.core.Core.instantiate(context, "Anonymous.Anonymous"));
+		this(context, com.mendix.core.Core.instantiate(context, entityName));
 	}
 
 	protected Anonymous(com.mendix.systemwideinterfaces.core.IContext context, com.mendix.systemwideinterfaces.core.IMendixObject anonymousMendixObject)
 	{
-		if (anonymousMendixObject == null)
+		if (anonymousMendixObject == null) {
 			throw new java.lang.IllegalArgumentException("The given object cannot be null.");
-		if (!com.mendix.core.Core.isSubClassOf("Anonymous.Anonymous", anonymousMendixObject.getType()))
-			throw new java.lang.IllegalArgumentException("The given object is not a Anonymous.Anonymous");
+		}
+		if (!com.mendix.core.Core.isSubClassOf(entityName, anonymousMendixObject.getType())) {
+			throw new java.lang.IllegalArgumentException(String.format("The given object is not a %s", entityName));
+		}	
 
 		this.anonymousMendixObject = anonymousMendixObject;
 		this.context = context;
@@ -70,6 +72,9 @@ public class Anonymous
 	/**
 	 * Initialize a proxy using context (recommended). This context will be used for security checking when the get- and set-methods without context parameters are called.
 	 * The get- and set-methods with context parameter should be used when for instance sudo access is necessary (IContext.createSudoClone() can be used to obtain sudo access).
+	 * @param context The context to be used
+	 * @param mendixObject The Mendix object for the new instance
+	 * @return a new instance of this proxy class
 	 */
 	public static anonymous.proxies.Anonymous initialize(com.mendix.systemwideinterfaces.core.IContext context, com.mendix.systemwideinterfaces.core.IMendixObject mendixObject)
 	{
@@ -84,6 +89,7 @@ public class Anonymous
 
 	/**
 	 * Commit the changes made on this proxy object.
+	 * @throws com.mendix.core.CoreException
 	 */
 	public final void commit() throws com.mendix.core.CoreException
 	{
@@ -92,6 +98,7 @@ public class Anonymous
 
 	/**
 	 * Commit the changes made on this proxy object using the specified context.
+	 * @throws com.mendix.core.CoreException
 	 */
 	public final void commit(com.mendix.systemwideinterfaces.core.IContext context) throws com.mendix.core.CoreException
 	{
@@ -273,9 +280,9 @@ public class Anonymous
 	public final anonymous.proxies.ENUM_Gender getGender(com.mendix.systemwideinterfaces.core.IContext context)
 	{
 		Object obj = getMendixObject().getValue(context, MemberNames.Gender.toString());
-		if (obj == null)
+		if (obj == null) {
 			return null;
-
+		}
 		return anonymous.proxies.ENUM_Gender.valueOf((java.lang.String) obj);
 	}
 
@@ -295,10 +302,11 @@ public class Anonymous
 	 */
 	public final void setGender(com.mendix.systemwideinterfaces.core.IContext context, anonymous.proxies.ENUM_Gender gender)
 	{
-		if (gender != null)
+		if (gender != null) {
 			getMendixObject().setValue(context, MemberNames.Gender.toString(), gender.toString());
-		else
+		} else {
 			getMendixObject().setValue(context, MemberNames.Gender.toString(), null);
+		}
 	}
 
 	/**
@@ -392,9 +400,9 @@ public class Anonymous
 	@java.lang.Override
 	public boolean equals(Object obj)
 	{
-		if (obj == this)
+		if (obj == this) {
 			return true;
-
+		}
 		if (obj != null && getClass().equals(obj.getClass()))
 		{
 			final anonymous.proxies.Anonymous that = (anonymous.proxies.Anonymous) obj;
@@ -414,7 +422,7 @@ public class Anonymous
 	 */
 	public static java.lang.String getType()
 	{
-		return "Anonymous.Anonymous";
+		return entityName;
 	}
 
 	/**

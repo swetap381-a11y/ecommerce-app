@@ -29,7 +29,7 @@ public class JA_CommitWarehouse extends CustomJavaAction<java.lang.Void>
 	@java.lang.Override
 	public java.lang.Void executeAction() throws Exception
 	{
-		this.NewWarehouse = __NewWarehouse == null ? null : salesmanager.proxies.Warehouse.initialize(getContext(), __NewWarehouse);
+		this.NewWarehouse = this.__NewWarehouse == null ? null : salesmanager.proxies.Warehouse.initialize(getContext(), __NewWarehouse);
 
 		// BEGIN USER CODE
 		NewWarehouse.setName("Java");
@@ -47,6 +47,7 @@ public class JA_CommitWarehouse extends CustomJavaAction<java.lang.Void>
 
 	/**
 	 * Returns a string representation of this action
+	 * @return a string representation of this action
 	 */
 	@java.lang.Override
 	public java.lang.String toString()

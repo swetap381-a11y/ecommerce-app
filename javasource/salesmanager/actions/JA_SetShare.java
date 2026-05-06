@@ -27,7 +27,7 @@ public class JA_SetShare extends CustomJavaAction<IMendixObject>
 	@java.lang.Override
 	public IMendixObject executeAction() throws Exception
 	{
-		this.Share = __Share == null ? null : salesmanager.proxies.Share.initialize(getContext(), __Share);
+		this.Share = this.__Share == null ? null : salesmanager.proxies.Share.initialize(getContext(), __Share);
 
 		// BEGIN USER CODE
 		Share.setName("Enter name please...");
@@ -38,6 +38,7 @@ public class JA_SetShare extends CustomJavaAction<IMendixObject>
 
 	/**
 	 * Returns a string representation of this action
+	 * @return a string representation of this action
 	 */
 	@java.lang.Override
 	public java.lang.String toString()

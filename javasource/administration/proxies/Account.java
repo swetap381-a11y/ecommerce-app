@@ -28,6 +28,7 @@ public class Account extends system.proxies.User
 		Password("Password"),
 		LastLogin("LastLogin"),
 		Blocked("Blocked"),
+		BlockedSince("BlockedSince"),
 		Active("Active"),
 		FailedLogins("FailedLogins"),
 		WebServiceUser("WebServiceUser"),
@@ -37,7 +38,7 @@ public class Account extends system.proxies.User
 		User_Language("System.User_Language"),
 		User_TimeZone("System.User_TimeZone");
 
-		private java.lang.String metaName;
+		private final java.lang.String metaName;
 
 		MemberNames(java.lang.String s)
 		{
@@ -53,14 +54,15 @@ public class Account extends system.proxies.User
 
 	public Account(com.mendix.systemwideinterfaces.core.IContext context)
 	{
-		this(context, com.mendix.core.Core.instantiate(context, "Administration.Account"));
+		this(context, com.mendix.core.Core.instantiate(context, entityName));
 	}
 
 	protected Account(com.mendix.systemwideinterfaces.core.IContext context, com.mendix.systemwideinterfaces.core.IMendixObject accountMendixObject)
 	{
 		super(context, accountMendixObject);
-		if (!com.mendix.core.Core.isSubClassOf("Administration.Account", accountMendixObject.getType()))
-			throw new java.lang.IllegalArgumentException("The given object is not a Administration.Account");
+		if (!com.mendix.core.Core.isSubClassOf(entityName, accountMendixObject.getType())) {
+			throw new java.lang.IllegalArgumentException(String.format("The given object is not a %s", entityName));
+		}	
 	}
 
 	/**
@@ -75,6 +77,9 @@ public class Account extends system.proxies.User
 	/**
 	 * Initialize a proxy using context (recommended). This context will be used for security checking when the get- and set-methods without context parameters are called.
 	 * The get- and set-methods with context parameter should be used when for instance sudo access is necessary (IContext.createSudoClone() can be used to obtain sudo access).
+	 * @param context The context to be used
+	 * @param mendixObject The Mendix object for the new instance
+	 * @return a new instance of this proxy class
 	 */
 	public static administration.proxies.Account initialize(com.mendix.systemwideinterfaces.core.IContext context, com.mendix.systemwideinterfaces.core.IMendixObject mendixObject)
 	{
@@ -89,10 +94,11 @@ public class Account extends system.proxies.User
 
 	public static java.util.List<administration.proxies.Account> load(com.mendix.systemwideinterfaces.core.IContext context, java.lang.String xpathConstraint) throws com.mendix.core.CoreException
 	{
-		java.util.List<administration.proxies.Account> result = new java.util.ArrayList<administration.proxies.Account>();
-		for (com.mendix.systemwideinterfaces.core.IMendixObject obj : com.mendix.core.Core.retrieveXPathQuery(context, "//Administration.Account" + xpathConstraint))
-			result.add(administration.proxies.Account.initialize(context, obj));
-		return result;
+		return com.mendix.core.Core.createXPathQuery(String.format("//%1$s%2$s", entityName, xpathConstraint))
+			.execute(context)
+			.stream()
+			.map(obj -> administration.proxies.Account.initialize(context, obj))
+			.collect(java.util.stream.Collectors.toList());
 	}
 
 	/**
@@ -255,9 +261,9 @@ public class Account extends system.proxies.User
 	public final anonymous.proxies.ENUM_Gender getGender(com.mendix.systemwideinterfaces.core.IContext context)
 	{
 		Object obj = getMendixObject().getValue(context, MemberNames.Gender.toString());
-		if (obj == null)
+		if (obj == null) {
 			return null;
-
+		}
 		return anonymous.proxies.ENUM_Gender.valueOf((java.lang.String) obj);
 	}
 
@@ -277,10 +283,11 @@ public class Account extends system.proxies.User
 	 */
 	public final void setGender(com.mendix.systemwideinterfaces.core.IContext context, anonymous.proxies.ENUM_Gender gender)
 	{
-		if (gender != null)
+		if (gender != null) {
 			getMendixObject().setValue(context, MemberNames.Gender.toString(), gender.toString());
-		else
+		} else {
 			getMendixObject().setValue(context, MemberNames.Gender.toString(), null);
+		}
 	}
 
 	/**
@@ -392,6 +399,7 @@ public class Account extends system.proxies.User
 	}
 
 	/**
+	 * @throws com.mendix.core.CoreException
 	 * @return value of Account_ProfileImage
 	 */
 	public final administration.proxies.ProfileImage getAccount_ProfileImage() throws com.mendix.core.CoreException
@@ -402,13 +410,15 @@ public class Account extends system.proxies.User
 	/**
 	 * @param context
 	 * @return value of Account_ProfileImage
+	 * @throws com.mendix.core.CoreException
 	 */
 	public final administration.proxies.ProfileImage getAccount_ProfileImage(com.mendix.systemwideinterfaces.core.IContext context) throws com.mendix.core.CoreException
 	{
 		administration.proxies.ProfileImage result = null;
 		com.mendix.systemwideinterfaces.core.IMendixIdentifier identifier = getMendixObject().getValue(context, MemberNames.Account_ProfileImage.toString());
-		if (identifier != null)
+		if (identifier != null) {
 			result = administration.proxies.ProfileImage.load(context, identifier);
+		}
 		return result;
 	}
 
@@ -428,18 +438,19 @@ public class Account extends system.proxies.User
 	 */
 	public final void setAccount_ProfileImage(com.mendix.systemwideinterfaces.core.IContext context, administration.proxies.ProfileImage account_profileimage)
 	{
-		if (account_profileimage == null)
+		if (account_profileimage == null) {
 			getMendixObject().setValue(context, MemberNames.Account_ProfileImage.toString(), null);
-		else
+		} else {
 			getMendixObject().setValue(context, MemberNames.Account_ProfileImage.toString(), account_profileimage.getMendixObject().getId());
+		}
 	}
 
 	@java.lang.Override
 	public boolean equals(Object obj)
 	{
-		if (obj == this)
+		if (obj == this) {
 			return true;
-
+		}
 		if (obj != null && getClass().equals(obj.getClass()))
 		{
 			final administration.proxies.Account that = (administration.proxies.Account) obj;
@@ -459,7 +470,7 @@ public class Account extends system.proxies.User
 	 */
 	public static java.lang.String getType()
 	{
-		return "Administration.Account";
+		return entityName;
 	}
 
 	/**

@@ -23,12 +23,9 @@
         showMessage("");
     };
 
-    var removeMessageCode = function(search) {
-        var searchParams = search.substring(1).split("&").filter(function(param) {
-            return param.split("=")[0] !== "messageCode";
-        });
-
-        return searchParams.length > 0 ? "?" + searchParams.join("&") : "";
+    var removeMessageCode = function(params) {
+        delete params["messageCode"];
+        return params;
     }
 
     var submit = function() {
@@ -53,8 +50,20 @@
 
             switch (xhr.status) {
                 case 200:
-                    var url = /login\.html/.test(window.location.pathname) ? "index.html" : "index3.html";
-                    window.location = url + removeMessageCode(window.location.search) + window.location.hash;
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const params = removeMessageCode(Object.fromEntries(urlParams));
+                    
+                    let url;
+
+                    if(params.c && /^\/[0-9a-zA-Z]/.test(params.c)){
+                        url = params.c;
+                        delete params.c;
+                    } else {
+                        url = /login\.html/.test(window.location.pathname) ? "index.html" : "index3.html";
+                    }
+
+                    const newParams = new URLSearchParams(params).toString();
+                    window.location = `${url}${newParams.length > 0 ? `?${newParams}` : ''}${window.location.hash}`;
                     return;
                 case 400:
                 case 401:
@@ -133,9 +142,10 @@
     usernameInput.focus();
 
     if (window.location.search) {
-        var messageCodeParameter = window.location.search.substring(1).split("&").filter(function(item) {
-            return item.split("=")[0] === "messageCode";
-        })[0];
+        const urlParams = new URLSearchParams(window.location.search);
+        const params = Object.fromEntries(urlParams);
+
+        var messageCodeParameter = params["messageCode"];
 
         if (messageCodeParameter) {
             var messageCode = messageCodeParameter.split("=")[1];

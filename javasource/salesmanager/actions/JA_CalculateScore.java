@@ -33,12 +33,13 @@ public class JA_CalculateScore extends CustomJavaAction<IMendixObject>
 	@java.lang.Override
 	public IMendixObject executeAction() throws Exception
 	{
-		this.SalesTransactionList = new java.util.ArrayList<salesmanager.proxies.SalesTransaction>();
-		if (__SalesTransactionList != null)
-			for (IMendixObject __SalesTransactionListElement : __SalesTransactionList)
-				this.SalesTransactionList.add(salesmanager.proxies.SalesTransaction.initialize(getContext(), __SalesTransactionListElement));
+		this.SalesTransactionList = java.util.Optional.ofNullable(this.__SalesTransactionList)
+			.orElse(java.util.Collections.emptyList())
+			.stream()
+			.map(__SalesTransactionListElement -> salesmanager.proxies.SalesTransaction.initialize(getContext(), __SalesTransactionListElement))
+			.collect(java.util.stream.Collectors.toList());
 
-		this.Score = __Score == null ? null : salesmanager.proxies.Score.initialize(getContext(), __Score);
+		this.Score = this.__Score == null ? null : salesmanager.proxies.Score.initialize(getContext(), __Score);
 
 		// BEGIN USER CODE
 		DescriptiveStatistics  stats = new DescriptiveStatistics();
@@ -63,6 +64,7 @@ public class JA_CalculateScore extends CustomJavaAction<IMendixObject>
 
 	/**
 	 * Returns a string representation of this action
+	 * @return a string representation of this action
 	 */
 	@java.lang.Override
 	public java.lang.String toString()

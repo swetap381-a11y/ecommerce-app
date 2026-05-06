@@ -1,5 +1,8 @@
 {
-  "RuntimeVersion": "9.6.0.27784",
+  "DataBrokerConfiguration": {
+    "publishedServices": []
+  },
+  "RuntimeVersion": "9.24.0.2965",
   "ProjectID": "05e62c35-2045-492c-92ac-bb3fbf6ea899",
   "ProjectName": "ecommerce-app",
   "ModelVersion": "unversioned",
@@ -85,13 +88,13 @@
     }
   ],
   "ScheduledEvents": [],
+  "Languages": [
+    "en_US"
+  ],
   "Configuration": {
     "SourceDatabaseType": "HSQLDB",
     "SourceDatabaseName": "default",
     "SourceBuiltInDatabasePath": "model/sampledata/data/database"
-  },
-  "DataBrokerConfiguration": {
-    "publishedServices": []
   },
   "RequestHandlers": [
     {
@@ -105,6 +108,11 @@
       "MatchExactly": false
     },
     {
+      "Name": "/api-doc/",
+      "DefaultEnabled": true,
+      "MatchExactly": false
+    },
+    {
       "Name": "/ws/",
       "DefaultEnabled": true,
       "MatchExactly": false
@@ -112,11 +120,6 @@
     {
       "Name": "/ws-doc/",
       "DefaultEnabled": false,
-      "MatchExactly": false
-    },
-    {
-      "Name": "/api-doc/",
-      "DefaultEnabled": true,
       "MatchExactly": false
     },
     {
