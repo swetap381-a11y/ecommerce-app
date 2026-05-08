@@ -1,11 +1,14 @@
 {
-  "presets": ["C:/Program Files/Mendix/9.24.0.2965/modeler/tools/node/node_modules/metro-react-native-babel-preset"],
+  "presets": ["module:C:/Program Files/Mendix/10.24.9.81004/modeler/tools/node/node_modules/@react-native/babel-preset"],
   "plugins": [
     [
-      "C:/Program Files/Mendix/9.24.0.2965/modeler/tools/node/node_modules/babel-plugin-inline-import",
+      "C:/Program Files/Mendix/10.24.9.81004/modeler/tools/node/node_modules/babel-plugin-inline-import",
       {
         "extensions": [".svg"]
       }
+    ],
+    [
+      "module:C:/Program Files/Mendix/10.24.9.81004/modeler/tools/node/node_modules/react-native-reanimated/plugin"
     ]
   ]
 }

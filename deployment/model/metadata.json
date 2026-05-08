@@ -1,13 +1,12 @@
 {
-  "DataBrokerConfiguration": {
-    "publishedServices": []
-  },
-  "RuntimeVersion": "9.24.0.2965",
+  "RuntimeVersion": "10.24.9.81004",
   "ProjectID": "05e62c35-2045-492c-92ac-bb3fbf6ea899",
   "ProjectName": "ecommerce-app",
   "ModelVersion": "unversioned",
   "Description": "",
   "AdminUser": "MxAdmin",
+  "AdminRole": "8dd52bfa-6d7e-453b-b506-303c0a3d9567",
+  "JavaVersion": 21,
   "Roles": {
     "8dd52bfa-6d7e-453b-b506-303c0a3d9567": {
       "Name": "Administrator",
@@ -24,7 +23,6 @@
       "Name": "Anonymous"
     }
   },
-  "AdminRole": "8dd52bfa-6d7e-453b-b506-303c0a3d9567",
   "Constants": [
     {
       "Name": "Anonymous.Email_Regex",

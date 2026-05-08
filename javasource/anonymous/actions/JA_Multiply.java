@@ -10,18 +10,22 @@
 package anonymous.actions;
 
 import com.mendix.systemwideinterfaces.core.IContext;
-import com.mendix.webui.CustomJavaAction;
+import com.mendix.systemwideinterfaces.core.UserAction;
 
-public class JA_Multiply extends CustomJavaAction<java.lang.Long>
+public class JA_Multiply extends UserAction<java.lang.Long>
 {
-	private java.lang.Long Num1;
-	private java.lang.Long Num2;
+	private final java.lang.Long Num1;
+	private final java.lang.Long Num2;
 
-	public JA_Multiply(IContext context, java.lang.Long Num1, java.lang.Long Num2)
+	public JA_Multiply(
+		IContext context,
+		java.lang.Long _num1,
+		java.lang.Long _num2
+	)
 	{
 		super(context);
-		this.Num1 = Num1;
-		this.Num2 = Num2;
+		this.Num1 = _num1;
+		this.Num2 = _num2;
 	}
 
 	@java.lang.Override

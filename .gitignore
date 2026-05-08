@@ -15,3 +15,7 @@
 !/javascriptsource/**/node_modules/
 /nativemobile/builds/
 /.metadata/
+/vendorlib/temp/
+.DS_Store
+/.svn/
+/mprcontents/mprjournal*

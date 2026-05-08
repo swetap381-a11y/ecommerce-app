@@ -60,18 +60,9 @@ public class Account extends system.proxies.User
 	protected Account(com.mendix.systemwideinterfaces.core.IContext context, com.mendix.systemwideinterfaces.core.IMendixObject accountMendixObject)
 	{
 		super(context, accountMendixObject);
-		if (!com.mendix.core.Core.isSubClassOf(entityName, accountMendixObject.getType())) {
+		if (!accountMendixObject.isInstanceOf(entityName)) {
 			throw new java.lang.IllegalArgumentException(String.format("The given object is not a %s", entityName));
 		}	
-	}
-
-	/**
-	 * @deprecated Use 'Account.load(IContext, IMendixIdentifier)' instead.
-	 */
-	@java.lang.Deprecated
-	public static administration.proxies.Account initialize(com.mendix.systemwideinterfaces.core.IContext context, com.mendix.systemwideinterfaces.core.IMendixIdentifier mendixIdentifier) throws com.mendix.core.CoreException
-	{
-		return administration.proxies.Account.load(context, mendixIdentifier);
 	}
 
 	/**
@@ -246,7 +237,7 @@ public class Account extends system.proxies.User
 	}
 
 	/**
-	 * Set value of Gender
+	 * Get value of Gender
 	 * @param gender
 	 */
 	public final anonymous.proxies.ENUM_Gender getGender()
@@ -465,22 +456,13 @@ public class Account extends system.proxies.User
 		return getMendixObject().hashCode();
 	}
 
-	/**
-	 * @return String name of this class
-	 */
+  /**
+   * Gives full name ("Module.Entity" name) of the type of the entity.
+   *
+   * @return the name
+   */
 	public static java.lang.String getType()
 	{
 		return entityName;
-	}
-
-	/**
-	 * @return String GUID from this object, format: ID_0000000000
-	 * @deprecated Use getMendixObject().getId().toLong() to get a unique identifier for this object.
-	 */
-	@java.lang.Override
-	@java.lang.Deprecated
-	public java.lang.String getGUID()
-	{
-		return "ID_" + getMendixObject().getId().toLong();
 	}
 }

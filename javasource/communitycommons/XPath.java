@@ -330,7 +330,7 @@ public class XPath<T>
 					return res;
 				} catch (CoreException e) {
 					if (synchronizedContext.isInTransaction()) {
-						synchronizedContext.rollbackTransAction();
+						synchronizedContext.rollbackTransaction();
 					}
 					throw e;
 				}

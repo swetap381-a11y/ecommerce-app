@@ -11,9 +11,9 @@ package communitycommons.actions;
 
 import com.mendix.systemwideinterfaces.core.IContext;
 import com.mendix.systemwideinterfaces.core.IMendixObject;
-import com.mendix.webui.CustomJavaAction;
 import com.mendix.webui.FeedbackHelper;
 import communitycommons.ORM;
+import com.mendix.systemwideinterfaces.core.UserAction;
 
 /**
  * Use this function to automatically encrypt attributes of an object during (for example) before commit.
@@ -27,20 +27,26 @@ import communitycommons.ORM;
  * 
  * returns: true if the value was changed and has been re-encrypted. False otherwise
  */
-public class encryptMemberIfChanged extends CustomJavaAction<java.lang.Boolean>
+public class encryptMemberIfChanged extends UserAction<java.lang.Boolean>
 {
-	private IMendixObject item;
-	private java.lang.String attributeName;
-	private java.lang.String key;
-	private java.lang.Boolean refreshItem;
+	private final IMendixObject item;
+	private final java.lang.String attributeName;
+	private final java.lang.String key;
+	private final java.lang.Boolean refreshItem;
 
-	public encryptMemberIfChanged(IContext context, IMendixObject item, java.lang.String attributeName, java.lang.String key, java.lang.Boolean refreshItem)
+	public encryptMemberIfChanged(
+		IContext context,
+		IMendixObject _item,
+		java.lang.String _attributeName,
+		java.lang.String _key,
+		java.lang.Boolean _refreshItem
+	)
 	{
 		super(context);
-		this.item = item;
-		this.attributeName = attributeName;
-		this.key = key;
-		this.refreshItem = refreshItem;
+		this.item = _item;
+		this.attributeName = _attributeName;
+		this.key = _key;
+		this.refreshItem = _refreshItem;
 	}
 
 	@java.lang.Override

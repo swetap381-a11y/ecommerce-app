@@ -12,25 +12,29 @@ package salesmanager.actions;
 import java.math.BigDecimal;
 import com.mendix.core.Core;
 import com.mendix.systemwideinterfaces.core.IContext;
-import com.mendix.webui.CustomJavaAction;
 import com.mendix.systemwideinterfaces.core.IMendixObject;
+import com.mendix.systemwideinterfaces.core.UserAction;
 
-public class JA_CommitWarehouse extends CustomJavaAction<java.lang.Void>
+public class JA_CommitWarehouse extends UserAction<java.lang.Void>
 {
-	private IMendixObject __NewWarehouse;
-	private salesmanager.proxies.Warehouse NewWarehouse;
+	/** @deprecated use NewWarehouse.getMendixObject() instead. */
+	@java.lang.Deprecated(forRemoval = true)
+	private final IMendixObject __NewWarehouse;
+	private final salesmanager.proxies.Warehouse NewWarehouse;
 
-	public JA_CommitWarehouse(IContext context, IMendixObject NewWarehouse)
+	public JA_CommitWarehouse(
+		IContext context,
+		IMendixObject _newWarehouse
+	)
 	{
 		super(context);
-		this.__NewWarehouse = NewWarehouse;
+		this.__NewWarehouse = _newWarehouse;
+		this.NewWarehouse = _newWarehouse == null ? null : salesmanager.proxies.Warehouse.initialize(getContext(), _newWarehouse);
 	}
 
 	@java.lang.Override
 	public java.lang.Void executeAction() throws Exception
 	{
-		this.NewWarehouse = this.__NewWarehouse == null ? null : salesmanager.proxies.Warehouse.initialize(getContext(), __NewWarehouse);
-
 		// BEGIN USER CODE
 		NewWarehouse.setName("Java");
 		BigDecimal latitude = new BigDecimal(99);

@@ -11,16 +11,19 @@ package salesmanager.actions;
 
 import com.mendix.core.CoreException;
 import com.mendix.systemwideinterfaces.core.IContext;
-import com.mendix.webui.CustomJavaAction;
+import com.mendix.systemwideinterfaces.core.UserAction;
 
-public class JA_GenerateSalesId extends CustomJavaAction<java.lang.String>
+public class JA_GenerateSalesId extends UserAction<java.lang.String>
 {
-	private java.lang.Long SalesId;
+	private final java.lang.Long SalesId;
 
-	public JA_GenerateSalesId(IContext context, java.lang.Long SalesId)
+	public JA_GenerateSalesId(
+		IContext context,
+		java.lang.Long _salesId
+	)
 	{
 		super(context);
-		this.SalesId = SalesId;
+		this.SalesId = _salesId;
 	}
 
 	@java.lang.Override

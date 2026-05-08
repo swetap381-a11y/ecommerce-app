@@ -10,25 +10,29 @@
 package salesmanager.actions;
 
 import com.mendix.systemwideinterfaces.core.IContext;
-import com.mendix.webui.CustomJavaAction;
 import com.mendix.systemwideinterfaces.core.IMendixObject;
+import com.mendix.systemwideinterfaces.core.UserAction;
 
-public class JA_SetShare extends CustomJavaAction<IMendixObject>
+public class JA_SetShare extends UserAction<IMendixObject>
 {
-	private IMendixObject __Share;
-	private salesmanager.proxies.Share Share;
+	/** @deprecated use Share.getMendixObject() instead. */
+	@java.lang.Deprecated(forRemoval = true)
+	private final IMendixObject __Share;
+	private final salesmanager.proxies.Share Share;
 
-	public JA_SetShare(IContext context, IMendixObject Share)
+	public JA_SetShare(
+		IContext context,
+		IMendixObject _share
+	)
 	{
 		super(context);
-		this.__Share = Share;
+		this.__Share = _share;
+		this.Share = _share == null ? null : salesmanager.proxies.Share.initialize(getContext(), _share);
 	}
 
 	@java.lang.Override
 	public IMendixObject executeAction() throws Exception
 	{
-		this.Share = this.__Share == null ? null : salesmanager.proxies.Share.initialize(getContext(), __Share);
-
 		// BEGIN USER CODE
 		Share.setName("Enter name please...");
 		Share.setMail("Enter mail please...");		

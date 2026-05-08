@@ -4,45 +4,76 @@
 
 package anonymous.proxies.microflows;
 
-import java.util.HashMap;
-import java.util.Map;
 import com.mendix.core.Core;
 import com.mendix.systemwideinterfaces.core.IContext;
 import com.mendix.systemwideinterfaces.core.IMendixObject;
 
-public class Microflows
+public final class Microflows
 {
 	/**
-	 * @deprecated
-	 * The default constructor of the Microflows class should not be used.
-	 * Use the static microflow invocation methods instead.
+	 * Private constructor to prevent instantiation of this class. 
 	 */
-	@java.lang.Deprecated(since = "9.12", forRemoval = true)
-	public Microflows() {}
+	private Microflows() {}
 
 	// These are the microflows for the Anonymous module
-	public static void aCT_MultiplyWithJava(IContext context, anonymous.proxies.Multiply _multiply)
+	public static com.mendix.core.actionmanagement.MicroflowCallBuilder aCT_MultiplyWithJavaBuilder(
+		anonymous.proxies.Multiply _multiply
+	)
 	{
-		Map<java.lang.String, Object> params = new HashMap<>();
-		params.put("Multiply", _multiply == null ? null : _multiply.getMendixObject());
-		Core.microflowCall("Anonymous.ACT_MultiplyWithJava").withParams(params).execute(context);
+		com.mendix.core.actionmanagement.MicroflowCallBuilder builder = Core.microflowCall("Anonymous.ACT_MultiplyWithJava");
+		builder = builder.withParam("Multiply", _multiply);
+		return builder;
 	}
-	public static void aCT_RegisterUser(IContext context, anonymous.proxies.Anonymous _anonymous)
+
+	public static void aCT_MultiplyWithJava(
+		IContext context,
+		anonymous.proxies.Multiply _multiply
+	)
 	{
-		Map<java.lang.String, Object> params = new HashMap<>();
-		params.put("Anonymous", _anonymous == null ? null : _anonymous.getMendixObject());
-		Core.microflowCall("Anonymous.ACT_RegisterUser").withParams(params).execute(context);
+		aCT_MultiplyWithJavaBuilder(
+				_multiply
+			)
+			.execute(context);
 	}
+	public static com.mendix.core.actionmanagement.MicroflowCallBuilder aCT_RegisterUserBuilder(
+		anonymous.proxies.Anonymous _anonymous
+	)
+	{
+		com.mendix.core.actionmanagement.MicroflowCallBuilder builder = Core.microflowCall("Anonymous.ACT_RegisterUser");
+		builder = builder.withParam("Anonymous", _anonymous);
+		return builder;
+	}
+
+	public static void aCT_RegisterUser(
+		IContext context,
+		anonymous.proxies.Anonymous _anonymous
+	)
+	{
+		aCT_RegisterUserBuilder(
+				_anonymous
+			)
+			.execute(context);
+	}
+	public static com.mendix.core.actionmanagement.MicroflowCallBuilder dS_AnonymousBuilder()
+	{
+		com.mendix.core.actionmanagement.MicroflowCallBuilder builder = Core.microflowCall("Anonymous.DS_Anonymous");
+		return builder;
+	}
+
 	public static anonymous.proxies.Anonymous dS_Anonymous(IContext context)
 	{
-		Map<java.lang.String, Object> params = new HashMap<>();
-		IMendixObject result = (IMendixObject)Core.microflowCall("Anonymous.DS_Anonymous").withParams(params).execute(context);
-		return result == null ? null : anonymous.proxies.Anonymous.initialize(context, result);
+		Object result = dS_AnonymousBuilder().execute(context);
+		return result == null ? null : anonymous.proxies.Anonymous.initialize(context, (IMendixObject) result);
 	}
+	public static com.mendix.core.actionmanagement.MicroflowCallBuilder dS_MultiplyBuilder()
+	{
+		com.mendix.core.actionmanagement.MicroflowCallBuilder builder = Core.microflowCall("Anonymous.DS_Multiply");
+		return builder;
+	}
+
 	public static anonymous.proxies.Multiply dS_Multiply(IContext context)
 	{
-		Map<java.lang.String, Object> params = new HashMap<>();
-		IMendixObject result = (IMendixObject)Core.microflowCall("Anonymous.DS_Multiply").withParams(params).execute(context);
-		return result == null ? null : anonymous.proxies.Multiply.initialize(context, result);
+		Object result = dS_MultiplyBuilder().execute(context);
+		return result == null ? null : anonymous.proxies.Multiply.initialize(context, (IMendixObject) result);
 	}
 }

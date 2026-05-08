@@ -10,48 +10,76 @@
 package salesmanager.actions;
 
 import com.mendix.systemwideinterfaces.core.IContext;
-import com.mendix.webui.CustomJavaAction;
 import salesmanager.proxies.SalesTransaction;
 import com.mendix.systemwideinterfaces.core.IMendixObject;
 import java.math.BigDecimal;
 import org.apache.commons.math3.stat.descriptive.*;
+import com.mendix.systemwideinterfaces.core.UserAction;
 
-public class JA_CalculateScore extends CustomJavaAction<IMendixObject>
+public class JA_CalculateScore extends UserAction<IMendixObject>
 {
-	private java.util.List<IMendixObject> __SalesTransactionList;
-	private java.util.List<salesmanager.proxies.SalesTransaction> SalesTransactionList;
-	private IMendixObject __Score;
-	private salesmanager.proxies.Score Score;
+	/** @deprecated use com.mendix.utils.ListUtils.map(SalesTransactionList, com.mendix.systemwideinterfaces.core.IEntityProxy::getMendixObject) instead. */
+	@java.lang.Deprecated(forRemoval = true)
+	private final java.util.List<IMendixObject> __SalesTransactionList;
+	private final java.util.List<salesmanager.proxies.SalesTransaction> SalesTransactionList;
+	/** @deprecated use Score.getMendixObject() instead. */
+	@java.lang.Deprecated(forRemoval = true)
+	private final IMendixObject __Score;
+	private final salesmanager.proxies.Score Score;
 
-	public JA_CalculateScore(IContext context, java.util.List<IMendixObject> SalesTransactionList, IMendixObject Score)
+	public JA_CalculateScore(
+		IContext context,
+		java.util.List<IMendixObject> _salesTransactionList,
+		IMendixObject _score
+	)
 	{
 		super(context);
-		this.__SalesTransactionList = SalesTransactionList;
-		this.__Score = Score;
+		this.__SalesTransactionList = _salesTransactionList;
+		this.SalesTransactionList = java.util.Optional.ofNullable(_salesTransactionList)
+			.orElse(java.util.Collections.emptyList())
+			.stream()
+			.map(salesTransactionListElement -> salesmanager.proxies.SalesTransaction.initialize(getContext(), salesTransactionListElement))
+			.collect(java.util.stream.Collectors.toList());
+		this.__Score = _score;
+		this.Score = _score == null ? null : salesmanager.proxies.Score.initialize(getContext(), _score);
 	}
 
 	@java.lang.Override
 	public IMendixObject executeAction() throws Exception
 	{
-		this.SalesTransactionList = java.util.Optional.ofNullable(this.__SalesTransactionList)
-			.orElse(java.util.Collections.emptyList())
-			.stream()
-			.map(__SalesTransactionListElement -> salesmanager.proxies.SalesTransaction.initialize(getContext(), __SalesTransactionListElement))
-			.collect(java.util.stream.Collectors.toList());
-
-		this.Score = this.__Score == null ? null : salesmanager.proxies.Score.initialize(getContext(), __Score);
-
 		// BEGIN USER CODE
-		DescriptiveStatistics  stats = new DescriptiveStatistics();
+		DescriptiveStatistics stats = new DescriptiveStatistics();
 		
 		for (SalesTransaction transaction : SalesTransactionList) {
 			BigDecimal total = transaction.getTotalByRow();
-			stats.addValue(total.doubleValue());			
+			if (total != null) {
+				stats.addValue(total.doubleValue());			
+			}
 		}
 		
-		BigDecimal mean = new BigDecimal(stats.getMean());
-		BigDecimal median = new BigDecimal(stats.getPercentile(50));
-		BigDecimal standartDeviation = new BigDecimal(stats.getStandardDeviation());
+		// Handle empty list or invalid data
+		BigDecimal mean = BigDecimal.ZERO;
+		BigDecimal median = BigDecimal.ZERO;
+		BigDecimal standartDeviation = BigDecimal.ZERO;
+		
+		if (stats.getN() > 0) {
+			double meanValue = stats.getMean();
+			double medianValue = stats.getPercentile(50);
+			double stdDevValue = stats.getStandardDeviation();
+			
+			// Check for NaN and Infinity before creating BigDecimal
+			if (!Double.isNaN(meanValue) && !Double.isInfinite(meanValue)) {
+				mean = new BigDecimal(meanValue);
+			}
+			
+			if (!Double.isNaN(medianValue) && !Double.isInfinite(medianValue)) {
+				median = new BigDecimal(medianValue);
+			}
+			
+			if (!Double.isNaN(stdDevValue) && !Double.isInfinite(stdDevValue)) {
+				standartDeviation = new BigDecimal(stdDevValue);
+			}
+		}
 		
 		this.Score.setMean(mean);
 		this.Score.setStandartDeviation(standartDeviation);
